@@ -4,6 +4,8 @@ let client = null;
 
 const connectRedis = async () => {
   try {
+    console.log('Connecting to Redis at:', process.env.REDIS_URL);
+    
     client = redis.createClient({
       url: process.env.REDIS_URL
     });
@@ -17,10 +19,12 @@ const connectRedis = async () => {
     });
 
     await client.connect();
+    console.log('Redis connection complete');
     return client;
   } catch (error) {
-    console.error('Redis connection error:', error);
-    process.exit(1);
+    console.error('FATAL: Redis connection failed:', error);
+    console.error('Error details:', error.message);
+    throw error;
   }
 };
 
